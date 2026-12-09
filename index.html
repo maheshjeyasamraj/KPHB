@@ -383,13 +383,30 @@
 <style>
 html { scroll-behavior: smooth; }
 
+body 
+
+
+/* ==============================
+   GLOBAL STYLING
+================================= */
+
 body {
   margin: 0;
   font-family: 'Open Sans', sans-serif;
   background-color: #fff;
+  box-sizing: border-box;
 }
 
-/* Section Styling */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   EXPERTISE SECTION
+================================= */
+
 .expertise-section {
   padding: 80px 20px 60px;
   background-color: #fff;
@@ -415,7 +432,10 @@ body {
   margin: 0 auto;
 }
 
-/* Category Panels */
+/* ==============================
+   CATEGORY PANELS
+================================= */
+
 .split-categories {
   display: flex;
   flex-wrap: wrap;
@@ -428,13 +448,22 @@ body {
   flex: 1;
   min-width: 200px;
   min-height: 500px;
+
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   position: relative;
-  transition: flex 0.6s ease-in-out, transform 0.4s ease;
+  overflow: hidden;
+
+  transition:
+    flex 0.6s ease-in-out,
+    transform 0.4s ease;
+
   cursor: pointer;
 }
 
@@ -443,30 +472,69 @@ body {
   transform: scale(1.01);
 }
 
+/* ==============================
+   FULL IMAGE BLACK OVERLAY
+================================= */
+
 .overlay {
-  background-color: rgba(0, 0, 0, 0.55);
-  height: 100%;
+  position: absolute;
+  inset: 0;
+
   width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.40);
+
   color: #fff;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   text-align: center;
+
   padding: 40px 20px;
+
   transition: background-color 0.4s ease;
+
+  z-index: 1;
 }
+
+/* Darker overlay on hover */
+
+.category-panel:hover .overlay {
+  background: rgba(0, 0, 0, 0.50);
+}
+
+/* ==============================
+   CATEGORY TITLE
+================================= */
 
 .overlay h3 {
+  position: relative;
+  z-index: 2;
+
   font-size: 26px;
   font-family: 'Playfair Display', serif;
+
   margin-bottom: 15px;
+  color: #fff;
 }
 
+/* ==============================
+   HOVER INFORMATION
+================================= */
+
 .hover-info {
+  position: relative;
+  z-index: 2;
+
   opacity: 0;
   max-width: 80%;
+
   transition: opacity 0.5s ease;
+
   font-size: 15px;
   line-height: 1.6;
 }
@@ -475,38 +543,75 @@ body {
   opacity: 1;
 }
 
-/* Premium Book Now Button */
+/* ==============================
+   BOOK NOW BUTTON
+================================= */
+
 .book-now-btn {
+  position: relative;
+  z-index: 2;
+
   display: inline-block;
+
   margin-top: 20px;
   padding: 14px 32px;
+
   font-size: 15px;
   font-weight: 600;
+
   color: #fff;
-  background: linear-gradient(135deg, #ff6b6b, #ff9f43, #ffd32a);
+
+  background: linear-gradient(
+    135deg,
+    #ff6b6b,
+    #ff9f43,
+    #ffd32a
+  );
+
   border-radius: 50px;
+
   text-transform: uppercase;
   letter-spacing: 1px;
   text-decoration: none;
+
   box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
   transition: all 0.4s ease;
+
   background-size: 300% 300%;
   animation: gradientMove 5s ease infinite;
 }
 
 .book-now-btn:hover {
   transform: translateY(-3px) scale(1.05);
+
   box-shadow: 0 12px 24px rgba(0,0,0,0.4);
 }
 
+/* ==============================
+   BUTTON GRADIENT ANIMATION
+================================= */
+
 @keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
-/* Responsive Design */
+/* ==============================
+   TABLET RESPONSIVE
+================================= */
+
 @media (max-width: 992px) {
+
   .split-categories {
     flex-direction: column;
     min-height: auto;
@@ -514,37 +619,106 @@ body {
 
   .category-panel {
     height: 300px;
+    min-height: 300px;
+
     flex: 1 !important;
+
     margin-bottom: 20px;
+
     animation: fadeInUp 0.8s ease-in-out both;
   }
 
-  .overlay h3 { font-size: 22px; }
-  .hover-info { font-size: 14px; }
-  .expertise-heading h2 { font-size: 32px; }
-  .expertise-heading p { font-size: 16px; }
+  .category-panel:hover {
+    transform: none;
+  }
+
+  .overlay h3 {
+    font-size: 22px;
+  }
+
+  .hover-info {
+    font-size: 14px;
+  }
+
+  .expertise-heading h2 {
+    font-size: 32px;
+  }
+
+  .expertise-heading p {
+    font-size: 16px;
+  }
 }
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================= */
 
 @media (max-width: 480px) {
-  .expertise-heading h2 { font-size: 26px; }
-  .expertise-heading p { font-size: 15px; }
-  .category-panel { height: 250px; }
-  .hover-info { font-size: 13px; }
-  .book-now-btn { padding: 12px 26px; font-size: 14px; }
+
+  .expertise-section {
+    padding: 50px 15px 40px;
+  }
+
+  .expertise-heading {
+    margin-bottom: 30px;
+  }
+
+  .expertise-heading h2 {
+    font-size: 26px;
+  }
+
+  .expertise-heading p {
+    font-size: 15px;
+  }
+
+  .category-panel {
+    height: 250px;
+    min-height: 250px;
+  }
+
+  .overlay {
+    padding: 25px 15px;
+  }
+
+  .overlay h3 {
+    font-size: 22px;
+  }
+
+  .hover-info {
+    font-size: 13px;
+  }
+
+  .book-now-btn {
+    padding: 12px 26px;
+    font-size: 14px;
+  }
 }
+
+/* ==============================
+   FADE IN ANIMATION
+================================= */
 
 @keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(40px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-</style>
 
-<script>
-// Dynamically set background images from data-bg attributes
-document.querySelectorAll(".category-panel").forEach(panel => {
-  const bg = panel.getAttribute("data-bg");
-  if (bg) panel.style.backgroundImage = `url('${bg}')`;
-});
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+
+
+
+
+
+
 </script>
 
 
